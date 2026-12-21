@@ -8,6 +8,10 @@ import AdminLogin from './pages/auth/AdminLogin';
 import FarmerDashboard from './pages/farmer/FarmerDashboard';
 import OfficerDashboard from './pages/officer/OfficerDashboard';
 import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminCentres from './pages/admin/AdminCentres';  
+import FarmerCentreDetails from './pages/farmer/FarmerCentreDetails';
+import FarmerCentres from './pages/farmer/FarmerCentres';
+
 
 export default function App() {
   return (
@@ -17,10 +21,14 @@ export default function App() {
       <Route path="/register" element={<FarmerRegister />} />
       <Route path="/officer/login" element={<OfficerLogin />} />
       <Route path="/admin/login" element={<AdminLogin />} />
+      
 
       <Route path="/farmer" element={<ProtectedRoute role="farmer"><FarmerDashboard /></ProtectedRoute>} />
       <Route path="/officer" element={<ProtectedRoute role="officer"><OfficerDashboard /></ProtectedRoute>} />
       <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
+      <Route path="/admin/centres" element={<ProtectedRoute role="admin"><AdminCentres /></ProtectedRoute>} />
+      <Route path="/farmer/centres" element={<ProtectedRoute role="farmer"><FarmerCentres /></ProtectedRoute>} />
+      <Route path="/farmer/centres/:id" element={<ProtectedRoute role="farmer"><FarmerCentreDetails /></ProtectedRoute>} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

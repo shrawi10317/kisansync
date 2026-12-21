@@ -10,7 +10,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "seed:users": "node seed/seedUsers.js"
+    "seed:users": "node seed/seedUsers.js",
+    "seed:centres": "node seed/seedCentres.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

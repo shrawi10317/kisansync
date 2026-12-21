@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-export default function PlaceholderDashboard({ title, pendingPhase }) {
+export default function PlaceholderDashboard({ title, pendingPhase, children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -22,6 +22,7 @@ export default function PlaceholderDashboard({ title, pendingPhase }) {
           Dashboard content is <strong>pending</strong> and will be built in {pendingPhase}. Authentication and
           role protection are working.
         </p>
+        {children}
         <button
           onClick={handleLogout}
           className="inline-flex items-center gap-2 rounded bg-gold text-ink px-4 py-2 font-medium"

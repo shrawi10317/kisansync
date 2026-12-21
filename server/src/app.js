@@ -3,7 +3,8 @@ import cors from 'cors';
 import morgan from 'morgan';
 import mongoose from 'mongoose';
 import authRoutes from './routes/authRoutes.js';
-
+import centreRoutes from './routes/centreRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 const app = express();
 
 app.use(
@@ -27,6 +28,8 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/centres', centreRoutes);
+app.use('/api/admin', adminRoutes);
 
 // 404 handler
 app.use((req, res) => {
@@ -39,12 +42,14 @@ app.use((req, res) => {
 // Centralized error handler
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
-  console.error(err);
   const status = err.statusCode || 500;
+  if (status >= 500) {
+    console.error(err); // only unexpected errors get a full stack trace
+  }
   res.status(status).json({
     success: false,
     message: status === 500 ? 'Internal server error' : err.message,
+    ...(err.details ? { details: err.details } : {}),
   });
 });
-
 export default app;
