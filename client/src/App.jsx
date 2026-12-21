@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from './routes/ProtectedRoute';
-import Landing from './pages/Landing';
+import Landing from './pages/home/HomePage';
 import FarmerLogin from './pages/auth/FarmerLogin';
 import FarmerRegister from './pages/auth/FarmerRegister';
 import OfficerLogin from './pages/auth/OfficerLogin';

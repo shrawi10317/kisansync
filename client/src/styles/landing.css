@@ -1,0 +1,80 @@
+/* Styles used only by the public landing page (scoped with the .ks- prefix). */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+.ks-landing {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.ks-landing section[id] {
+  scroll-margin-top: 5rem;
+}
+
+.ks-display {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+.ks-hero-title {
+  font-size: clamp(2.05rem, 5.2vw, 4.5rem);
+  line-height: 1.04;
+}
+
+/* Hero backdrop: deep forest with a warm sunrise glow and faint furrow lines */
+.ks-hero-bg {
+  background-color: #123c2a;
+  background-image:
+    radial-gradient(60rem 36rem at 88% 8%, rgba(231, 184, 75, 0.2), transparent 60%),
+    radial-gradient(40rem 30rem at 0% 100%, rgba(99, 166, 106, 0.22), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 22px);
+}
+
+/* Stylised map panel used in the centre locator preview */
+.ks-map {
+  background-color: #e9efe2;
+  background-image:
+    linear-gradient(rgba(23, 75, 53, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 75, 53, 0.06) 1px, transparent 1px),
+    radial-gradient(18rem 12rem at 20% 25%, rgba(99, 166, 106, 0.28), transparent 70%),
+    radial-gradient(16rem 12rem at 85% 80%, rgba(231, 184, 75, 0.25), transparent 70%);
+  background-size: 36px 36px, 36px 36px, auto, auto;
+}
+
+.ks-pulse {
+  position: relative;
+}
+.ks-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: ks-pulse 2s ease-out infinite;
+}
+@keyframes ks-pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* Gentle reveal on scroll */
+.ks-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.ks-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ks-reveal { opacity: 1; transform: none; transition: none; }
+  .ks-pulse::after { animation: none; display: none; }
+}
