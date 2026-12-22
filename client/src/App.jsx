@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from './routes/ProtectedRoute';
-import Landing from './pages/home/HomePage';
+// import Landing from './pages/home/HomePage';
 import FarmerLogin from './pages/auth/FarmerLogin';
 import FarmerRegister from './pages/auth/FarmerRegister';
 import OfficerLogin from './pages/auth/OfficerLogin';
@@ -11,12 +11,13 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminCentres from './pages/admin/AdminCentres';  
 import FarmerCentreDetails from './pages/farmer/FarmerCentreDetails';
 import FarmerCentres from './pages/farmer/FarmerCentres';
+import HomePage from './pages/home/HomePage';
 
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Landing />} />
+      <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<FarmerLogin />} />
       <Route path="/register" element={<FarmerRegister />} />
       <Route path="/officer/login" element={<OfficerLogin />} />
