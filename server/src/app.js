@@ -5,6 +5,8 @@ import mongoose from 'mongoose';
 import authRoutes from './routes/authRoutes.js';
 import centreRoutes from './routes/centreRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import bookingRoutes from './routes/bookingRoutes.js';
+
 const app = express();
 
 app.use(
@@ -30,7 +32,8 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/centres', centreRoutes);
 app.use('/api/admin', adminRoutes);
-
+app.use('/api/bookings', bookingRoutes);
+app.use('/api', bookingRoutes )
 // 404 handler
 app.use((req, res) => {
   res.status(404).json({

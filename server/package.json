@@ -11,7 +11,9 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "seed:users": "node seed/seedUsers.js",
-    "seed:centres": "node seed/seedCentres.js"
+    "seed:centres": "node seed/seedCentres.js",
+    "seed:crops": "node seed/seedCrops.js",
+    "test:concurrency": "node tests/concurrency.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

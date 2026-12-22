@@ -12,6 +12,9 @@ import AdminCentres from './pages/admin/AdminCentres';
 import FarmerCentreDetails from './pages/farmer/FarmerCentreDetails';
 import FarmerCentres from './pages/farmer/FarmerCentres';
 import HomePage from './pages/home/HomePage';
+import FarmerBook from './pages/farmer/FarmerBook';
+import FarmerBookings from './pages/farmer/FarmerBookings';
+import FarmerToken from './pages/farmer/FarmerToken';
 
 
 export default function App() {
@@ -30,6 +33,9 @@ export default function App() {
       <Route path="/admin/centres" element={<ProtectedRoute role="admin"><AdminCentres /></ProtectedRoute>} />
       <Route path="/farmer/centres" element={<ProtectedRoute role="farmer"><FarmerCentres /></ProtectedRoute>} />
       <Route path="/farmer/centres/:id" element={<ProtectedRoute role="farmer"><FarmerCentreDetails /></ProtectedRoute>} />
+      <Route path="/farmer/book/:centreId" element={<ProtectedRoute role="farmer"><FarmerBook /></ProtectedRoute>} />
+<Route path="/farmer/bookings" element={<ProtectedRoute role="farmer"><FarmerBookings /></ProtectedRoute>} />
+<Route path="/farmer/bookings/:id" element={<ProtectedRoute role="farmer"><FarmerToken /></ProtectedRoute>} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
