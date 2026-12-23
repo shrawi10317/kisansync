@@ -11,6 +11,8 @@ import Booking from './Booking.js';
 import FarmerToken from './FarmerToken.js';
 import QueueEntry from './QueueEntry.js';
 import Counter from './Counter.js';
+import StaffAvailability from './StaffAvailability.js';
+import CentreCapacityLog from './CentreCapacityLog.js';
 
 export {
   User,
@@ -26,4 +28,6 @@ export {
   FarmerToken,
   QueueEntry,
   Counter,
+  StaffAvailability,
+  CentreCapacityLog,
 };

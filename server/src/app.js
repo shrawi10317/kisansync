@@ -6,6 +6,7 @@ import authRoutes from './routes/authRoutes.js';
 import centreRoutes from './routes/centreRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import bookingRoutes from './routes/bookingRoutes.js';
+import officerRoutes from './routes/officerRoutes.js';    
 
 const app = express();
 
@@ -32,8 +33,9 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/centres', centreRoutes);
 app.use('/api/admin', adminRoutes);
-app.use('/api/bookings', bookingRoutes);
-app.use('/api', bookingRoutes )
+app.use('/api/officer', officerRoutes);
+app.use('/api', bookingRoutes);
+
 // 404 handler
 app.use((req, res) => {
   res.status(404).json({

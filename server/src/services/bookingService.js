@@ -6,6 +6,7 @@ import {
 } from '../models/index.js';
 import { ACTIVE_STATUSES } from '../models/Booking.js';
 import ApiError from '../utils/ApiError.js';
+import { recalculateCentre } from '../queue_engine/recalculate.js';
 
 const SLOT_MINUTES = 60;
 const MAX_DAYS_AHEAD = 7;
@@ -187,6 +188,7 @@ export async function createBooking(farmerId, input) {
 
       result = { booking, token };
     });
+    await recalculateCentre(centre._id).catch(() => {}); // estimates must never block a booking
     return result;
   } catch (err) {
     if (err.code === 11000) {
@@ -227,6 +229,7 @@ export async function cancelBooking(farmerId, bookingId, reason) {
   } finally {
     await session.endSession();
   }
+  await recalculateCentre(booking.centre).catch(() => {});
   return Booking.findById(booking._id).lean();
 }
 
@@ -273,6 +276,8 @@ export async function getFarmerBooking(farmerId, bookingId) {
           farmersAhead,
           // Real estimate arrives with the queue engine in Phase 4
           estimatedWaitMinutes: queue.estimatedWaitMinutes,
+          estimateStatus: queue.estimateStatus,
+          estimateReason: queue.estimateReason,
           updatedAt: queue.updatedAt,
         }
       : null,

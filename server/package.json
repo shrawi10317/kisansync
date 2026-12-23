@@ -13,7 +13,9 @@
     "seed:users": "node seed/seedUsers.js",
     "seed:centres": "node seed/seedCentres.js",
     "seed:crops": "node seed/seedCrops.js",
-    "test:concurrency": "node tests/concurrency.js"
+    "test:concurrency": "node tests/concurrency.js",
+    "test:estimator": "node --test tests/estimator.test.js",
+    "test:queue": "node tests/queue-flow.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
